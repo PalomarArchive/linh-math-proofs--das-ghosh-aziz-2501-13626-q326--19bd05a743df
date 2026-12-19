@@ -4,6 +4,7 @@
 - **Repository:** <https://github.com/linh-math-proofs/das-ghosh-aziz-2501-13626-q326>
 - **Source problem:** arXiv:2501.13626
 - **Zenodo DOI:** <https://doi.org/10.5281/zenodo.24985490>
+- **Palomar Registry (Lean-verified):** [PALOMAR-2026-12-19-000221](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000221&version=1)
 - **Canonical files:** [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf) · [`RESEARCH_NOTE.tex`](RESEARCH_NOTE.tex) · [`CITATION.cff`](CITATION.cff)
 
 ---
@@ -178,7 +179,7 @@ In the published version of~\cite{DGA25} (summarized in the authors' follow-up~\
 The language models Gemini 4 Carbon and Gemini 4 Neon did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. A computer-checked Lean proof of the disproof of universal countability in Problem~3.26 (together with supporting Lean theorems formalizing the multi-step growth and null-lift characterizations, the dyadic permutation witness, the Cantor-series injection $\{0,1\}^D \hookrightarrow t^s_{(d_n)}(\T) \cap t_{(a_k)}(\T)$, and uncountability; exact continuum cardinality $\cfracc$ follows in this note via Cantor--Bernstein from $|\T| = \cfracc$) is archived at <https://doi.org/10.5281/zenodo.24985490>.
 
 \begingroup
-\raggedright
+\raggedright The formalization is independently verified and registered in the Palomar Registry (`PALOMAR-2026-12-19-000221`, <https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000221&version=1>).
 
 ## References
 

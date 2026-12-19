@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage[hidelinks,
+  pdftitle={Overview: Weak Density-Lifting Invariance and Uncountable Statistically Characterized Subgroups},
+  pdfauthor={Linh V. H. Le}]{hyperref}
+
+\usetikzlibrary{arrows.meta,positioning}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+
+\begin{document}
+
+{\large\bfseries Weak Density-Lifting Invariance, Mesoscopic Blocks, and Uncountable Statistically Characterized Subgroups}\\[2pt]
+{\small\textit{Overview of the companion Research Note} \hfill Linh V. H. Le}
+\vspace{2pt}\hrule\vspace{6pt}
+
+\textbf{Result.}
+We answer \textbf{Problem~3.26} of Das, Ghosh, and Aziz (\emph{J. Lond. Math. Soc.} 112(6), 2025; \texttt{arXiv:2501.13626}, p.~23) in the negative: failure of weak density-lifting invariance (weak dli) does \emph{not} force the statistically characterized subgroup $t^s_{(d_n)}(\T)$ to be countable. Merely permuting the dyadic ratios $q_n = 2^n$ of their countable benchmark preserves failure of weak dli and leaves $t_{(d_n)}(\T) = \Z[\tfrac{1}{2}]/\Z$ unchanged, yet expands $t^s_{(d_n)}(\T)$ to cardinality $\mathfrak{c}$.
+
+\textbf{Where prior work stopped.}
+Das, Ghosh, and Aziz proved that weak dli forces $|t^s_{(d_n)}(\T)| = \mathfrak{c}$, whereas strong non-dli forces $t^s_{(d_n)}(\T) = t_{(d_n)}(\T)$ (countable). With block lengths $w_k = q_{k+1} - 1$ and cumulative starts $N_k = \sum_{i=0}^{k-1} w_i$, every non-weakly-dli sequence tested previously obeyed $1$-step growth $N_{k+1} \ge \tau N_k$ ($\tau > 1$), forcing $w_k / N_{k+1} \ge 1 - \tau^{-1}$ and excluding every infinite null-lift set.
+
+\textbf{New mechanism: multi-step growth and mesoscopic blocks.}
+Theorem~1 shows that weak dli fails precisely when $(N_k)$ enjoys \emph{uniform $g$-step exponential growth} for some $g \ge 1$:
+\[
+  \neg(\text{weakly dli}) \;\Longleftrightarrow\; \exists\, g \ge 1:\quad \limsup_{k \to \infty} \frac{N_k}{N_{k+g}} < 1.
+\]
+Under this bound, $N_k$ dominates its own partial sums $\sum_{i < k} N_{i+1}$, collapsing $d(L(D)) = 0$ to the pointwise test $w_k / N_{k+1} \to 0$ along $k \in D$. While $g = 1$ allows no infinite solution, $g = 2$ permits macroscopic blocks to alternate with \emph{mesoscopic} blocks ($1 \ll w_k = o(N_{k+1})$). Any infinite $q$-divergent null-lift set $D$ then supports a Cantor-series injection $\{0,1\}^D \hookrightarrow t^s_{(d_n)}(\T) \cap t_{(a_k)}(\T)$ whose tail on block $k \notin D$ decays inversely with the next ratio $q_{j+1}$ ($j \in D$, $j > k$).
+
+\begin{center}
+{\footnotesize\bfseries Dyadic permutation witness ($q_n = 2^{\sigma(n)}$, $n \ge 1$; dashed = mesoscopic, shaded = macroscopic)}\\[3pt]
+\begin{tikzpicture}[
+  >=Stealth,
+  font=\footnotesize,
+  macro/.style={draw=black!80, fill=black!12, minimum height=0.66cm, align=center, inner xsep=5pt},
+  meso/.style={draw=black!80, fill=white, dashed, minimum height=0.66cm, align=center, inner xsep=5pt},
+  box/.style={draw=black!75, rounded corners=2pt, inner sep=4pt, align=center}
+]
+  \node[meso, minimum width=1.85cm] (b0) at (0.9, 0.85) {$k=3j$\\$2^{2j+1}-1$};
+  \node[macro, minimum width=2.45cm, right=0.28cm of b0] (b1) {$k=3j+1$\\$2^{4j+2}-1$};
+  \node[macro, minimum width=2.65cm, right=0.28cm of b1] (b2) {$k=3j+2$\\$2^{4j+4}-1$};
+  \node[meso, minimum width=2.05cm, right=0.28cm of b2] (b3) {$k=3j+3$\\$2^{2j+3}-1$};
+  \node[macro, minimum width=2.45cm, right=0.28cm of b3] (b4) {$k=3j+4$\\$2^{4j+6}-1$};
+
+  \draw[->, thick] (b0.north) to[bend left=12]
+    node[above, yshift=1pt] {$N_k < \tfrac{1}{2} N_{k+2}$ (kills weak dli at $g=2$)} (b2.north);
+
+  \draw[->, dashed] (b2.south) to[bend right=18]
+    node[below, yshift=-1pt] {$w_{3j+3}/N_{3j+4} < 2^{-2j-1} \to 0 \;\Rightarrow\; d(L(3\N_0)) = 0$} (b3.south);
+
+  \node[box, minimum width=3.55cm] (r1) at (1.78, -1.12)
+    {\textbf{Weakly dli}\\[1pt]no $g$-step growth\\$|t^s_{(d_n)}(\T)| = \mathfrak{c}$};
+  \node[box, minimum width=4.95cm, line width=0.9pt, right=0.35cm of r1] (r2)
+    {\textbf{Non-weakly-dli + mesoscopic $D$}\\[1pt]$g \ge 2$ growth,\; $1 \ll w_k = o(N_{k+1})$\\$|t^s_{(d_n)}(\T) \cap t_{(a_k)}(\T)| = \mathfrak{c}$ \textbf{(new)}};
+  \node[box, minimum width=3.55cm, right=0.35cm of r2] (r3)
+    {\textbf{No mesoscopic $D$}\\[1pt]$g$-step growth only\\$t^s_{(d_n)}(\T)$ countable};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Explicit witness (Theorem~2).}
+Interleaving odd and even exponents via $\sigma(3j+1) = 2j+1$, $\sigma(3j+2) = 4j+2$, $\sigma(3j+3) = 4j+4$ ($j \in \N_0$) permutes $\{2^m : m \ge 1\}$. Every index $k \not\equiv 0 \pmod 3$ sets a strict record exponent exceeding all prior ones, giving $N_k < w_k$ and hence $N_k < \frac{1}{2} N_{k+2}$ for all $k$ (not weakly dli at $g = 2$). Meanwhile $D = 3\N_0$ satisfies $q_{3j+1} = 2^{2j+1} \to \infty$ and $w_{3j}/N_{3j+1} < 2^{1-2j} \to 0$, so $d(L(D)) = 0$ and $|t^s_{(d_n)}(\T) \cap t_{(a_k)}(\T)| = \mathfrak{c}$. Combined with the published JLMS countability characterization of Das, Ghosh, and Aziz, this completes the block-growth classification for $(d_n)$ and rules out resolving their Problem~3.25 via countability alone.
+
+\textbf{Verification and trust boundary.}
+The proofs are elementary, with no numerical search or external axioms. The disproof of universal countability in Problem~3.26 is computer-checked in Lean using standard axioms, alongside Lean theorems for the growth/null-lift characterizations, dyadic witness, injection $\{0,1\}^D \hookrightarrow t^s_{(d_n)}(\T) \cap t_{(a_k)}(\T)$, and uncountability; exact cardinality $\mathfrak{c}$ (via Cantor--Bernstein) and the dichotomy remark reside in the Research Note (\url{https://doi.org/10.5281/zenodo.24985490}). Palomar Registry: \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000221&version=1}{\texttt{PALOMAR-2026-12-19-000221}}.
+
+\end{document}
